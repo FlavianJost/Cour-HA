@@ -15,26 +15,24 @@ listées au §1.
 >
 > Cependant il n'est pas acceptable en production car :
 >
-> - pas de fencing actif ([tp2-fencing.md](tp2-fencing.md)) ;
-> - pas de qdevice ([tp2-split-brain.md](tp2-split-brain.md)) ;
+> - pas de fencing actif ([tp2-bonus-avances.md](tp2-bonus-avances.md)) ;
+> - pas de qdevice ([tp2-bonus-avances.md](tp2-bonus-avances.md)) ;
 > - stockage non répliqué (limite du TP1) ;
-> - split-brain démontré expérimentalement ([tp2-split-brain.md](tp2-split-brain.md)).
+> - split-brain démontré expérimentalement ([tp2-bonus-avances.md](tp2-bonus-avances.md)).
 
 ## Les livrables
 
 | Livrable attendu (énoncé) | Fichier |
 | --- | --- |
 | 1. `tp2-cluster.txt` — `pcs status`, `corosync-cfgtool -s`, `crm_node -l`, extrait quorum de `corosync.conf` | [tp2-cluster.txt](tp2-cluster.txt) |
-| 2. `tp2-two-node.md` — explication de `two_node: 1` et de ses risques | [tp2-two-node.md](tp2-two-node.md) |
+| 2. Explication de `two_node: 1` et de ses risques | [tp2-reponses.md](tp2-reponses.md) — section Mission 1.3 |
 | 3. `tp2-ressources.txt` — `pcs resource config oreade_web` + `pcs property config` (+ `pcs resource defaults`, `pcs constraint --full`, failcounts) | [tp2-ressources.txt](tp2-ressources.txt) |
 | 4. `tp2-bascules.md` — tableau 3.4, cinq RTO mesurés, extrait de journal 3.3 | [tp2-bascules.md](tp2-bascules.md) |
 | 5. Les cinq logs `/tmp/tp2-*.log` | `logs/` (voir tableau ci-dessous) |
 | 6. `tp2-reponses.md` — les questions 1.3, 2.4 et 3.1 | [tp2-reponses.md](tp2-reponses.md) |
 | 7. Snapshot `fin-TP2` sur les trois nœuds | Snapshots Proxmox `fin-TP2` sur 130 (`adm`), 131 (`n1`), 132 (`n2`) |
 | Mission bonus — préférence de nœud et simulation | [tp2-bonus.md](tp2-bonus.md) |
-| Bonus avancé 1 — démonstration réelle du split-brain | [tp2-split-brain.md](tp2-split-brain.md) |
-| Bonus avancé 2 — fencing (STONITH), documenté et simulé | [tp2-fencing.md](tp2-fencing.md) |
-| Bonus ultime — simulations avancées sur le CIB | [tp2-simulations-avancees.md](tp2-simulations-avancees.md) |
+| Bonus avancés 1 à 3 — split-brain réel, fencing, simulations avancées | [tp2-bonus-avances.md](tp2-bonus-avances.md) |
 | Captures d'écran des sorties console | `captures/` — voir §9 |
 
 Fichiers de preuve supplémentaires :
@@ -48,12 +46,10 @@ Fichiers de preuve supplémentaires :
   `move-with-constraint` (contrainte `cli-prefer-oreade_web`) et du `clear`.
 - [tp2-rto.txt](tp2-rto.txt) — calculs de RTO reproductibles sur les cinq
   journaux.
-- [tp2-bonus.txt](tp2-bonus.txt) — sorties brutes du bonus (contrainte
-  `prefers n1=50`, `crm_simulate`, scores).
-- [tp2-split-brain.txt](tp2-split-brain.txt) — sorties brutes du test de
-  split-brain (nft, pcs status des deux nœuds, retour à la normale).
-- [tp2-simulations-avancees.txt](tp2-simulations-avancees.txt) — sorties
-  brutes de `crm_simulate` (quatre scénarios + fencing).
+- [preuves-bonus.txt](preuves-bonus.txt) — sorties brutes des bonus :
+  mission bonus (contrainte `prefers n1=50`, `crm_simulate`, scores),
+  simulations avancées + fencing, split-brain réel (nft, pcs status des deux
+  nœuds, retour à la normale).
 
 Note sur l'état courant : `tp2-cluster.txt`, `tp2-ressources.txt` et
 `tp2-validation.txt` ont été relevés avant le bonus (fin de la mission 3.3 :
@@ -118,7 +114,7 @@ Résultat dans [tp2-cluster.txt](tp2-cluster.txt) : `2 nodes configured`,
         two_node: 1
     }
 
-Explication de `two_node: 1` : [tp2-two-node.md](tp2-two-node.md).
+Explication de `two_node: 1` : [tp2-reponses.md](tp2-reponses.md), section Mission 1.3.
 
 ## 3. Mission 2 — les ressources du service
 
@@ -174,7 +170,7 @@ Après redémarrage de n2, le groupe reste sur n1
 ## 5. Mission bonus — préférence de nœud et simulation à froid
 
 Réalisée. Détail complet dans [tp2-bonus.md](tp2-bonus.md), sorties brutes
-dans [tp2-bonus.txt](tp2-bonus.txt).
+dans [preuves-bonus.txt](preuves-bonus.txt) (partie A).
 
 1. `pcs resource move oreade_web n2` : le groupe passe sur n2 ; pcs 0.11
    supprime seul sa contrainte (`pcs constraint --full` vide).
@@ -200,7 +196,7 @@ mission 3.3 (groupe sur n1, sans cette contrainte).
 
 ## 6. Bonus avancés — split-brain réel, fencing, simulations
 
-### 6.1 Démonstration réelle du split-brain ([tp2-split-brain.md](tp2-split-brain.md))
+### 6.1 Démonstration réelle du split-brain ([tp2-bonus-avances.md](tp2-bonus-avances.md))
 
 Coupe du lien Corosync par `nft` (UDP 5405 en entrée et en sortie sur n1 et
 n2), observation, puis suppression des règles :
@@ -217,7 +213,7 @@ n2), observation, puis suppression des règles :
 C'est la preuve du risque : `two_node: 1` + `stonith-enabled=false` +
 `no-quorum-policy=ignore` = deux maîtres, deux VIP.
 
-### 6.2 Fencing ([tp2-fencing.md](tp2-fencing.md))
+### 6.2 Fencing ([tp2-bonus-avances.md](tp2-bonus-avances.md))
 
 Documenté (chaîne production : Pacemaker → STONITH/IPMI → extinction forcée →
 reprise sur l'autre nœud ; variante watchdog) et simulé sur trois copies du
@@ -229,7 +225,7 @@ CIB (`crm_simulate -f n1 -S`) :
 | B. `stonith-enabled=true`, aucun dispositif | transition **vide** ; `n1: UNCLEAN (offline)`, ressources toujours `Started n1 (UNCLEAN)` |
 | C. `stonith-enabled=true` + `fence_dummy` (`stonith_n1`, `stonith_n2`) | `Fence (reboot) n1 'peer is no longer part of the cluster'`, puis `Move` VIP et nginx vers n2 |
 
-### 6.3 Simulations avancées ([tp2-simulations-avancees.md](tp2-simulations-avancees.md))
+### 6.3 Simulations avancées ([tp2-bonus-avances.md](tp2-bonus-avances.md))
 
 Sur le CIB exporté (`cibadmin -Q > /tmp/cib-production.xml`, 96 lignes) :
 
@@ -260,7 +256,7 @@ Sur le CIB exporté (`cibadmin -Q > /tmp/cib-production.xml`, 96 lignes) :
 - **Bonus** : le poids 201 n'a été vérifié qu'en simulation sur une copie du
   CIB (`crm_simulate -x`), pas en production ; la production garde le poids 50.
 - **Split-brain** : rejoué et prouvé le 15/12 par coupe `nft` (UDP 5405), un
-  seul essai (`tp2-split-brain.md`).
+  seul essai (`tp2-bonus-avances.md`).
 - **Fencing** : simulé sur copies du CIB (`fence_dummy`), **pas actif** en
   production (`stonith-enabled=false`).
 - **Simulations avancées** : transitions `crm_simulate` sans durée ; pas de
@@ -305,21 +301,16 @@ l'état d'avant le bonus (groupe sur n1, sans contrainte).
 
     README.md                  ce rapport
     tp2-cluster.txt            pcs status, pcs status corosync, corosync-cfgtool -s, crm_node -l, extrait quorum
-    tp2-two-node.md            explication de two_node: 1 et de ses risques
     tp2-ressources.txt         pcs resource config, pcs property config, defaults, contraintes, failcounts
     tp2-bascules.md            tableau 3.4, cinq RTO, extrait de journal 3.3
-    tp2-reponses.md            réponses aux questions 1.3, 2.4, 3.1
+    tp2-reponses.md            réponses 1.3 (two_node: 1), 2.4, 3.1
     tp2-validation.txt         curl VIP, ip addr, systemctl is-active nginx
     tp2-journal-3.3.txt        extrait journalctl de la mission 3.3
     tp2-move-contrainte.txt    sortie brute move-with-constraint + clear
     tp2-rto.txt                calculs de RTO sur les cinq journaux
     tp2-bonus.md               mission bonus : prédiction, simulation, réponses
-    tp2-bonus.txt              sorties brutes du bonus
-    tp2-split-brain.md         bonus 1 : split-brain réel (nft UDP 5405)
-    tp2-split-brain.txt        sorties brutes du split-brain
-    tp2-fencing.md             bonus 2 : fencing (STONITH) documenté et simulé
-    tp2-simulations-avancees.md bonus ultime : simulations crm_simulate
-    tp2-simulations-avancees.txt sorties brutes crm_simulate
+    preuves-bonus.txt          sorties brutes des bonus (preference, simulations, split-brain)
+    tp2-bonus-avances.md       bonus avancés : 1 split-brain, 2 fencing, 3 simulations
     captures/                  captures de console (voir §9)
     logs/
       tp2-3.1-standby.log      sonde standby (274 lignes, 4 x 000)
@@ -354,5 +345,5 @@ seulement, préfixe SSH retiré).
    5405 en entrée et en sortie sur n1 et n2), relever `pcs status` sur les
    deux nœuds, puis `nft delete table inet split` ; exporter le CIB
    (`cibadmin -Q > /tmp/cib-production.xml`) et rejouer les simulations de
-   `tp2-simulations-avancees.md` (copies du CIB avec `stonith-enabled=true`
+   `tp2-bonus-avances.md` (copies du CIB avec `stonith-enabled=true`
    et `fence_dummy` pour le fencing).

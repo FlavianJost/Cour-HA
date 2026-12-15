@@ -14,7 +14,7 @@
     #       Node: n1 (score:50) (id:location-oreade_web-n1-50)
     crm_simulate -LS | sed -n '/Transition Summary/,/Executing/p'
 
-Les sorties brutes sont dans [tp2-bonus.txt](tp2-bonus.txt).
+Les sorties brutes sont dans [preuves-bonus.txt](preuves-bonus.txt) (partie A).
 
 ## Prédiction (avant de tester)
 
