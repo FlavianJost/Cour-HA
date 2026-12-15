@@ -1,0 +1,61 @@
+== etat de production (n1)
+  * Resource Group: oreade_web:
+    * oreade_vip	(ocf:heartbeat:IPaddr2):	 Started n2
+    * oreade_nginx	(systemd:nginx):	 Started n2
+
+== contrainte
+Location Constraints:
+  Resource: oreade_web
+    Enabled on:
+      Node: n1 (score:50) (id:location-oreade_web-n1-50)
+Ordering Constraints:
+Colocation Constraints:
+Ticket Constraints:
+
+== CIB : contrainte de localisation
+      <rsc_location id="location-oreade_web-n1-50" rsc="oreade_web" node="n1" score="50"/>
+
+== crm_simulate -LS (poids reel 50)
+Transition Summary:
+
+Executing Cluster Transition:
+== crm_simulate CIB modifie, poids 100 (simulation seule)
+Transition Summary:
+
+Executing Cluster Transition:
+== crm_simulate CIB modifie, poids 200 (simulation seule)
+Transition Summary:
+
+Executing Cluster Transition:
+== crm_simulate CIB modifie, poids 201 (simulation seule)
+Transition Summary:
+  * Move       oreade_vip     ( n2 -> n1 )
+  * Move       oreade_nginx   ( n2 -> n1 )
+
+Executing Cluster Transition:
+== crm_simulate CIB modifie, poids 250 (simulation seule)
+Transition Summary:
+  * Move       oreade_vip     ( n2 -> n1 )
+  * Move       oreade_nginx   ( n2 -> n1 )
+
+Executing Cluster Transition:
+== scores (poids 250)
+pcmk__group_assign: oreade_web allocation score on n1: 250
+pcmk__group_assign: oreade_web allocation score on n2: 0
+Move       oreade_vip     ( n2 -> n1 )
+Move       oreade_nginx   ( n2 -> n1 )
+
+== production inchangee
+Location Constraints:
+  Resource: oreade_web
+    Enabled on:
+  * Resource Group: oreade_web:
+    * oreade_vip	(ocf:heartbeat:IPaddr2):	 Started n2
+    * oreade_nginx	(systemd:nginx):	 Started n2
+== scores en production (poids 50)
+pcmk__group_assign: oreade_web allocation score on n1: 50
+pcmk__group_assign: oreade_web allocation score on n2: 0
+pcmk__primitive_assign: oreade_vip allocation score on n1: 50
+pcmk__primitive_assign: oreade_vip allocation score on n2: 200
+pcmk__primitive_assign: oreade_nginx allocation score on n1: -INFINITY
+pcmk__primitive_assign: oreade_nginx allocation score on n2: 100

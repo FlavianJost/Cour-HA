@@ -1,0 +1,82 @@
+### tp2-3.1-standby.log (n1 -> n2)
+fichier : rendu/logs/tp2-3.1-standby.log
+lignes 000/50x : 4
+derniere 200 n1 : 09:39:02.501
+premiere 200 n2 : 09:39:05.078
+lignes 000 :
+09:39:03.020 000 aucun
+09:39:03.534 000 aucun
+09:39:04.049 000 aucun
+09:39:04.563 000 aucun
+
+### tp2-3.1-move.log (n2 -> n1)
+fichier : rendu/logs/tp2-3.1-move.log
+lignes 000/50x : 5
+derniere 200 n2 : 09:43:54.426
+premiere 200 n1 : 09:43:57.517
+lignes 000 :
+09:43:54.941 000 aucun
+09:43:55.456 000 aucun
+09:43:55.971 000 aucun
+09:43:56.487 000 aucun
+09:43:57.002 000 aucun
+
+### tp2-3.2-kill1.log (n1, redemarrage sur place)
+fichier : rendu/logs/tp2-3.2-kill1.log
+lignes 000/50x : 13
+derniere 200 avant panne : 10:06:53.405
+premiere 200 apres panne : 10:07:00.622
+debut panne : 10:06:53.920 / fin panne : 10:07:00.108
+lignes 000 :
+10:06:53.920 000 aucun
+10:06:54.434 000 aucun
+10:06:54.950 000 aucun
+10:06:55.464 000 aucun
+10:06:55.979 000 aucun
+10:06:56.493 000 aucun
+10:06:57.008 000 aucun
+10:06:57.522 000 aucun
+10:06:58.047 000 aucun
+10:06:58.562 000 aucun
+10:06:59.078 000 aucun
+10:06:59.593 000 aucun
+10:07:00.108 000 aucun
+
+### tp2-3.2-kill2.log (n1 -> n2)
+fichier : rendu/logs/tp2-3.2-kill2.log
+lignes 000/50x : 21
+derniere 200 n1 : 10:07:39.061
+premiere 200 n2 : 10:07:50.385
+lignes 000 :
+10:07:39.576 000 aucun
+10:07:40.092 000 aucun
+10:07:40.607 000 aucun
+10:07:41.121 000 aucun
+10:07:41.635 000 aucun
+10:07:42.149 000 aucun
+10:07:42.664 000 aucun
+10:07:43.179 000 aucun
+10:07:43.694 000 aucun
+10:07:44.208 000 aucun
+10:07:44.723 000 aucun
+10:07:45.238 000 aucun
+10:07:45.752 000 aucun
+10:07:46.267 000 aucun
+10:07:46.782 000 aucun
+10:07:47.296 000 aucun
+10:07:47.810 000 aucun
+10:07:48.324 000 aucun
+10:07:48.838 000 aucun
+10:07:49.352 000 aucun
+10:07:49.868 000 aucun
+
+### tp2-3.3-poweroff.log (n2 -> n1)
+fichier : rendu/logs/tp2-3.3-poweroff.log
+lignes 000/50x : 4
+derniere 200 n2 : 10:10:21.487
+premiere 200 n1 : 10:10:31.082
+lignes 000 :
+10:10:22.004 000 aucun
+10:10:24.523 000 aucun
+10:10:27.040 000 aucun
+10:10:29.565 000 n1

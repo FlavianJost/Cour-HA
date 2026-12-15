@@ -1,0 +1,19 @@
+== curl http://10.0.10.240/ — adm
+Servi par : <strong>n1</strong></p>
+== curl http://10.0.10.240/health — adm
+HTTP/1.1 200 OK
+Server: nginx/1.22.1
+Date: Tue, 15 Dec 2026 10:28:17 GMT
+Content-Type: text/plain
+Content-Length: 3
+Connection: keep-alive
+X-Served-By: n1
+
+ok
+
+== ip -4 addr show eth0 (VIP) — n1
+    inet 10.0.10.240/24 brd 10.0.10.255 scope global secondary eth0
+== systemctl is-active nginx — n1
+active
+== systemctl is-active nginx — n2
+inactive

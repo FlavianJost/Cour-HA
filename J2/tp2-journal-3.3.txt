@@ -1,0 +1,19 @@
+== journalctl -u corosync -u pacemaker (extinction n2 puis retour) — n1
+Dec 15 10:10:23 n1 corosync[4796]:   [TOTEM ] Token has not been received in 2250 ms
+Dec 15 10:10:24 n1 corosync[4796]:   [TOTEM ] A processor failed, forming new configuration: token timed out (3000ms), waiting 3600ms for consensus.
+Dec 15 10:10:27 n1 corosync[4796]:   [QUORUM] Sync members[1]: 1
+Dec 15 10:10:27 n1 corosync[4796]:   [QUORUM] Sync left[1]: 2
+Dec 15 10:10:27 n1 pacemaker-controld[4812]:  warning: Stonith/shutdown of node n2 was not expected
+Dec 15 10:10:27 n1 pacemaker-attrd[4810]:  notice: Node n2 state is now lost
+Dec 15 10:10:27 n1 pacemaker-based[4807]:  notice: Node n2 state is now lost
+Dec 15 10:10:27 n1 corosync[4796]:   [QUORUM] Members[1]: 1
+Dec 15 10:10:27 n1 pacemaker-fenced[4808]:  notice: Node n2 state is now lost
+Dec 15 10:10:27 n1 pacemaker-fenced[4808]:  notice: Purged 1 peer with id=2 and/or uname=n2 from the membership cache
+Dec 15 10:10:28 n1 pacemaker-controld[4812]:  notice: Node n2 state is now lost
+Dec 15 10:10:28 n1 pacemaker-controld[4812]:  warning: Stonith/shutdown of node n2 was not expected
+Dec 15 10:10:29 n1 pacemaker-schedulerd[4811]:  notice: On loss of quorum: Ignore
+Dec 15 10:12:31 n1 corosync[4796]:   [QUORUM] Sync members[2]: 1 2
+Dec 15 10:12:31 n1 corosync[4796]:   [QUORUM] Sync joined[1]: 2
+Dec 15 10:12:31 n1 pacemaker-fenced[4808]:  notice: Node n2 state is now member
+Dec 15 10:12:31 n1 corosync[4796]:   [QUORUM] Members[2]: 1 2
+Dec 15 10:12:32 n1 pacemaker-schedulerd[4811]:  notice: On loss of quorum: Ignore

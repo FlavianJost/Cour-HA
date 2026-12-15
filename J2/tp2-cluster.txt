@@ -1,0 +1,63 @@
+== pcs status — n1 (10.0.10.62)
+Cluster name: oreade-ha
+Status of pacemakerd: 'Pacemaker is running' (last updated 2026-12-15 10:22:40Z)
+Cluster Summary:
+  * Stack: corosync
+  * Current DC: n1 (version 2.1.5-a3f44794f94) - partition with quorum
+  * Last updated: Tue Dec 15 10:22:41 2026
+  * Last change:  Tue Dec 15 10:08:11 2026 by hacluster via crmd on n1
+  * 2 nodes configured
+  * 2 resource instances configured
+
+Node List:
+  * Online: [ n1 n2 ]
+
+Full List of Resources:
+  * Resource Group: oreade_web:
+    * oreade_vip	(ocf:heartbeat:IPaddr2):	 Started n1
+    * oreade_nginx	(systemd:nginx):	 Started n1
+
+Daemon Status:
+  corosync: active/enabled
+  pacemaker: active/enabled
+  pcsd: active/enabled
+
+== pcs status corosync — n1
+
+Membership information
+----------------------
+    Nodeid      Votes Name
+         1          1 n1 (local)
+         2          1 n2
+
+== corosync-cfgtool -s — n1
+Local node ID 1, transport knet
+LINK ID 0 udp
+	addr	= 10.0.10.62
+	status:
+		nodeid:          1:	localhost
+		nodeid:          2:	connected
+
+== crm_node -l — n1
+1 n1 member
+2 n2 member
+
+== grep -A6 quorum /etc/corosync/corosync.conf — n1
+quorum {
+    provider: corosync_votequorum
+    two_node: 1
+}
+
+logging {
+    to_logfile: yes
+    logfile: /var/log/corosync/corosync.log
+
+== pcs status resources — n1
+  * Resource Group: oreade_web:
+    * oreade_vip	(ocf:heartbeat:IPaddr2):	 Started n1
+    * oreade_nginx	(systemd:nginx):	 Started n1
+
+== n2 : nginx enabled/active, VIP
+disabled
+inactive
+VIP absente

@@ -1,0 +1,168 @@
+=========== AVANT (etat normal)
+--- n1
+  * Resource Group: oreade_web:
+    * oreade_vip	(ocf:heartbeat:IPaddr2):	 Started n2
+    * oreade_nginx	(systemd:nginx):	 Started n2
+VIP absente
+--- n2
+  * Resource Group: oreade_web:
+    * oreade_vip	(ocf:heartbeat:IPaddr2):	 Started n2
+    * oreade_nginx	(systemd:nginx):	 Started n2
+    inet 10.0.10.240/24 brd 10.0.10.255 scope global secondary eth0
+
+
+=========== COUPURE : nft bloque UDP 5405 (entree et sortie) sur n1 et n2
+--- n1
+table inet split {
+	chain input {
+		type filter hook input priority filter; policy accept;
+		udp dport 5405 drop
+	}
+
+	chain output {
+		type filter hook output priority filter; policy accept;
+		udp dport 5405 drop
+	}
+}
+--- n2
+table inet split {
+	chain input {
+		type filter hook input priority filter; policy accept;
+		udp dport 5405 drop
+	}
+
+	chain output {
+		type filter hook output priority filter; policy accept;
+		udp dport 5405 drop
+	}
+}
+
+
+=========== PENDANT LA COUPURE (n1 et n2 se croient seuls)
+--- n1 : pcs status
+10:58:43
+Cluster name: oreade-ha
+Status of pacemakerd: 'Pacemaker is running' (last updated 2026-12-15 10:58:43Z)
+Cluster Summary:
+  * Stack: corosync
+  * Current DC: n1 (version 2.1.5-a3f44794f94) - partition with quorum
+  * Last updated: Tue Dec 15 10:58:43 2026
+  * Last change:  Tue Dec 15 10:36:37 2026 by root via cibadmin on n1
+  * 2 nodes configured
+  * 2 resource instances configured
+
+Node List:
+  * Online: [ n1 ]
+  * OFFLINE: [ n2 ]
+
+Full List of Resources:
+  * Resource Group: oreade_web:
+    * oreade_vip	(ocf:heartbeat:IPaddr2):	 Started n1
+    * oreade_nginx	(systemd:nginx):	 Started n1
+
+Daemon Status:
+  corosync: active/enabled
+  pacemaker: active/enabled
+  pcsd: active/enabled
+--- n1 : pcs status corosync / corosync-cfgtool -s / VIP
+
+Membership information
+----------------------
+    Nodeid      Votes Name
+         1          1 n1 (local)
+Local node ID 1, transport knet
+LINK ID 0 udp
+	addr	= 10.0.10.62
+	status:
+		nodeid:          1:	localhost
+		nodeid:          2:	disconnected
+    inet 10.0.10.240/24 brd 10.0.10.255 scope global secondary eth0
+--- n2 : pcs status
+10:59:35
+Cluster name: oreade-ha
+Status of pacemakerd: 'Pacemaker is running' (last updated 2026-12-15 10:59:35Z)
+Cluster Summary:
+  * Stack: corosync
+  * Current DC: n2 (version 2.1.5-a3f44794f94) - partition with quorum
+  * Last updated: Tue Dec 15 10:59:35 2026
+  * Last change:  Tue Dec 15 10:36:37 2026 by root via cibadmin on n1
+  * 2 nodes configured
+  * 2 resource instances configured
+
+Node List:
+  * Online: [ n2 ]
+  * OFFLINE: [ n1 ]
+
+Full List of Resources:
+  * Resource Group: oreade_web:
+    * oreade_vip	(ocf:heartbeat:IPaddr2):	 Started n2
+    * oreade_nginx	(systemd:nginx):	 Started n2
+
+Daemon Status:
+  corosync: active/enabled
+  pacemaker: active/enabled
+  pcsd: active/enabled
+--- n2 : pcs status corosync / corosync-cfgtool -s / VIP
+
+Membership information
+----------------------
+    Nodeid      Votes Name
+         2          1 n2 (local)
+Local node ID 2, transport knet
+LINK ID 0 udp
+	addr	= 10.0.10.63
+	status:
+		nodeid:          1:	disconnected
+		nodeid:          2:	localhost
+    inet 10.0.10.240/24 brd 10.0.10.255 scope global secondary eth0
+--- adm : six curl sur la VIP
+Servi par : <strong>n1</strong></p>
+
+
+=========== RETABLISSEMENT : nft delete table inet split sur n1 et n2
+table inet filter
+
+
+=========== APRES RETABLISSEMENT
+--- n1 : pcs status
+11:02:09
+Cluster name: oreade-ha
+Status of pacemakerd: 'Pacemaker is running' (last updated 2026-12-15 11:02:09Z)
+Cluster Summary:
+  * Stack: corosync
+  * Current DC: n1 (version 2.1.5-a3f44794f94) - partition with quorum
+  * Last updated: Tue Dec 15 11:02:10 2026
+  * Last change:  Tue Dec 15 10:36:37 2026 by root via cibadmin on n1
+  * 2 nodes configured
+  * 2 resource instances configured
+
+Node List:
+  * Online: [ n1 n2 ]
+
+Full List of Resources:
+  * Resource Group: oreade_web:
+    * oreade_vip	(ocf:heartbeat:IPaddr2):	 Started n1
+    * oreade_nginx	(systemd:nginx):	 Started n1
+
+Daemon Status:
+  corosync: active/enabled
+  pacemaker: active/enabled
+  pcsd: active/enabled
+--- n1 : VIP / nginx
+    inet 10.0.10.240/24 brd 10.0.10.255 scope global secondary eth0
+active
+--- n2 : pcs status resources / VIP / nginx
+  * Resource Group: oreade_web:
+    * oreade_vip	(ocf:heartbeat:IPaddr2):	 Started n1
+    * oreade_nginx	(systemd:nginx):	 Started n1
+VIP absente
+inactive
+--- n1 : failcounts / contraintes
+No failcounts
+Location Constraints:
+  Resource: oreade_web
+    Enabled on:
+      Node: n1 (score:50) (id:location-oreade_web-n1-50)
+Ordering Constraints:
+Colocation Constraints:
+Ticket Constraints:
