@@ -1,0 +1,27 @@
+TP1 - Mission 2 : adresse de publication flottante (VIP)
+Releves du 14/12/2026. Adaptation : interface eth0 au lieu de enp0s8,
+VIP 10.0.10.240 au lieu de 192.168.56.100 (10.0.10.100 deja occupee dans le LAN).
+
+$ ip -4 addr show eth0            (sur n1, 10.0.10.62)
+2: eth0@if48: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default qlen 1000 link-netnsid 0
+    inet 10.0.10.62/24 brd 10.0.10.255 scope global eth0
+       valid_lft forever preferred_lft forever
+    inet 10.0.10.240/24 scope global secondary eth0
+       valid_lft forever preferred_lft forever
+
+$ ip -4 addr show eth0            (sur n2, 10.0.10.63)
+2: eth0@if44: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default qlen 1000 link-netnsid 0
+    inet 10.0.10.63/24 brd 10.0.10.255 scope global eth0
+       valid_lft forever preferred_lft forever
+
+$ curl -s http://10.0.10.240/ | grep -o 'Servi par.*'     (depuis adm)
+Servi par : <strong>n1</strong></p>
+$ curl -sD- -o /dev/null http://10.0.10.240/health         (depuis adm)
+HTTP/1.1 200 OK
+Server: nginx/1.22.1
+Date: Mon, 14 Dec 2026 15:00:08 GMT
+Content-Type: text/plain
+Content-Length: 3
+Connection: keep-alive
+X-Served-By: n1
+

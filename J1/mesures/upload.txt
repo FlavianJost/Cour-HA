@@ -1,0 +1,27 @@
+TP1 - Mission 3.3 : l'etat applicatif n'est pas replique
+Manipulation du 14/12/2026. Le fichier est depose sur n1, qui porte la VIP.
+
+$ ssh root@n1 'printf "..." > /var/www/oreade/uploads/preuve-tp1.txt; ls -l /var/www/oreade/uploads/'
+total 8
+-rw-r--r-- 1 root root 26 Dec 14 12:02 export-flotte-2026-10.csv
+-rw-r--r-- 1 root root 35 Dec 14 15:31 preuve-tp1.txt
+
+$ curl -s -w " (HTTP %{http_code})\n" http://10.0.10.240/uploads/preuve-tp1.txt      (VIP servie par n1)
+preuve TP1 - fichier depose sur n1
+ (HTTP 200)
+
+$ ssh root@n1 'systemctl stop nginx; systemctl is-active nginx'
+inactive
+
+$ curl -s http://10.0.10.240/ | grep -o 'Servi par.*'          (apres la bascule)
+Servi par : <strong>n2</strong></p>
+
+$ curl -s -w " (HTTP %{http_code})\n" http://10.0.10.240/uploads/preuve-tp1.txt
+<html>
+<head><title>404 Not Found</title></head>
+<body>
+<center><h1>404 Not Found</h1></center>
+<hr><center>nginx/1.22.1</center>
+</body>
+</html>
+ (HTTP 404)
