@@ -1,0 +1,158 @@
+
+PLAY [Etat attendu des noeuds web Oreade] **************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [n1]
+ok: [n2]
+
+TASK [Collecter l'etat des services] *******************************************
+ok: [n1]
+ok: [n2]
+
+TASK [Appliquer le role web] ***************************************************
+
+TASK [web : Installer les paquets du front web] ********************************
+The following additional packages will be installed:
+  iputils-ping
+The following NEW packages will be installed:
+  iputils-arping
+The following packages will be upgraded:
+  iputils-ping
+1 upgraded, 1 newly installed, 0 to remove and 118 not upgraded.
+changed: [n1]
+The following additional packages will be installed:
+  iputils-ping
+The following NEW packages will be installed:
+  iputils-arping
+The following packages will be upgraded:
+  iputils-ping
+1 upgraded, 1 newly installed, 0 to remove and 118 not upgraded.
+changed: [n2]
+
+TASK [web : Creer la racine web et le repertoire d'uploads] ********************
+ok: [n1] => (item=/var/www/oreade)
+ok: [n2] => (item=/var/www/oreade)
+ok: [n2] => (item=/var/www/oreade/uploads)
+ok: [n1] => (item=/var/www/oreade/uploads)
+
+TASK [web : Deposer la page applicative] ***************************************
+--- before: /var/www/oreade/index.html
++++ after: /home/oreade/.ansible/tmp/ansible-local-24624r2vakyyj/tmpthirfs2f/index.html.j2
+@@ -2,3 +2,4 @@
+ <title>OreadeTrack</title>
+ <h1>OreadeTrack — version 1.0</h1>
+ <p>Servi par : <strong>n2</strong></p>
++<p>Deploye par Ansible</p>
+
+changed: [n2]
+--- before: /var/www/oreade/index.html
++++ after: /home/oreade/.ansible/tmp/ansible-local-24624r2vakyyj/tmp1my7q0c8/index.html.j2
+@@ -2,3 +2,4 @@
+ <title>OreadeTrack</title>
+ <h1>OreadeTrack — version 1.0</h1>
+ <p>Servi par : <strong>n1</strong></p>
++<p>Deploye par Ansible</p>
+
+changed: [n1]
+
+TASK [web : Regler le nombre de connexions par worker nginx] *******************
+--- before: /etc/nginx/nginx.conf (content)
++++ after: /etc/nginx/nginx.conf (content)
+@@ -5,7 +5,7 @@
+ include /etc/nginx/modules-enabled/*.conf;
+ 
+ events {
+-	worker_connections 768;
++ 	worker_connections 768;
+ 	# multi_accept on;
+ }
+ 
+
+changed: [n1]
+--- before: /etc/nginx/nginx.conf (content)
++++ after: /etc/nginx/nginx.conf (content)
+@@ -5,7 +5,7 @@
+ include /etc/nginx/modules-enabled/*.conf;
+ 
+ events {
+-	worker_connections 768;
++ 	worker_connections 768;
+ 	# multi_accept on;
+ }
+ 
+
+changed: [n2]
+
+TASK [web : Deposer la configuration du site] **********************************
+--- before: /etc/nginx/sites-available/oreade
++++ after: /home/oreade/.ansible/tmp/ansible-local-24624r2vakyyj/tmppz85ccqx/oreade.conf.j2
+@@ -1,16 +1,16 @@
++# Fichier gere par Ansible - toute modification locale sera ecrasee
+ server {
+     listen 80 default_server;
+     server_name _;
+     root /var/www/oreade;
+     index index.html;
+     add_header X-Served-By $hostname always;
+-
++    add_header X-App-Version "1.0" always;
+     location /health {
+         access_log off;
+         default_type text/plain;
+         return 200 "ok\n";
+     }
+-
+     location /uploads/ {
+         autoindex on;
+     }
+
+changed: [n1]
+--- before: /etc/nginx/sites-available/oreade
++++ after: /home/oreade/.ansible/tmp/ansible-local-24624r2vakyyj/tmpl7pwswef/oreade.conf.j2
+@@ -1,16 +1,16 @@
++# Fichier gere par Ansible - toute modification locale sera ecrasee
+ server {
+     listen 80 default_server;
+     server_name _;
+     root /var/www/oreade;
+     index index.html;
+     add_header X-Served-By $hostname always;
+-
++    add_header X-App-Version "1.0" always;
+     location /health {
+         access_log off;
+         default_type text/plain;
+         return 200 "ok\n";
+     }
+-
+     location /uploads/ {
+         autoindex on;
+     }
+
+changed: [n2]
+
+TASK [web : Activer le site Oreade] ********************************************
+ok: [n1]
+ok: [n2]
+
+TASK [web : Desactiver le site par defaut] *************************************
+ok: [n1]
+ok: [n2]
+
+TASK [web : Interdire le demarrage de nginx par systemd (le cluster en a la charge)] ***
+ok: [n2]
+ok: [n1]
+
+TASK [web : Controler la syntaxe de la configuration nginx produite] ***********
+skipping: [n1]
+skipping: [n2]
+
+RUNNING HANDLER [web : Recharger nginx] ****************************************
+skipping: [n2]
+changed: [n1]
+
+PLAY RECAP *********************************************************************
+n1                         : ok=11   changed=5    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+n2                         : ok=10   changed=4    unreachable=0    failed=0    skipped=2    rescued=0    ignored=0   
+
+RC=0

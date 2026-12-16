@@ -1,0 +1,60 @@
+
+PLAY [Etat attendu des noeuds web Oreade] **************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [n1]
+ok: [n2]
+
+TASK [Collecter l'etat des services] *******************************************
+ok: [n1]
+ok: [n2]
+
+TASK [Appliquer le role web] ***************************************************
+
+TASK [web : Installer les paquets du front web] ********************************
+changed: [n1]
+changed: [n2]
+
+TASK [web : Creer la racine web et le repertoire d'uploads] ********************
+ok: [n1] => (item=/var/www/oreade)
+ok: [n2] => (item=/var/www/oreade)
+ok: [n1] => (item=/var/www/oreade/uploads)
+ok: [n2] => (item=/var/www/oreade/uploads)
+
+TASK [web : Deposer la page applicative] ***************************************
+changed: [n1]
+changed: [n2]
+
+TASK [web : Regler le nombre de connexions par worker nginx] *******************
+changed: [n1]
+changed: [n2]
+
+TASK [web : Deposer la configuration du site] **********************************
+changed: [n1]
+changed: [n2]
+
+TASK [web : Activer le site Oreade] ********************************************
+ok: [n1]
+ok: [n2]
+
+TASK [web : Desactiver le site par defaut] *************************************
+ok: [n1]
+ok: [n2]
+
+TASK [web : Interdire le demarrage de nginx par systemd (le cluster en a la charge)] ***
+ok: [n1]
+ok: [n2]
+
+TASK [web : Controler la syntaxe de la configuration nginx produite] ***********
+ok: [n1]
+ok: [n2]
+
+RUNNING HANDLER [web : Recharger nginx] ****************************************
+skipping: [n2]
+changed: [n1]
+
+PLAY RECAP *********************************************************************
+n1                         : ok=12   changed=5    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+n2                         : ok=11   changed=4    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+
+RC=0

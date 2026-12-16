@@ -1,0 +1,78 @@
+== ansible --version
+ansible [core 2.14.18]
+  config file = /home/oreade/oreade-infra/ansible.cfg
+  configured module search path = ['/home/oreade/.ansible/plugins/modules', '/usr/share/ansible/plugins/modules']
+
+== ansible-inventory --graph
+@all:
+  |--@ungrouped:
+  |--@web:
+  |  |--n1
+  |  |--n2
+  |--@cluster:
+  |  |--n1
+  |  |--n2
+
+== ansible web -m ping
+n1 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python3"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+n2 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python3"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+
+== ansible web -m setup -a filter=ansible_default_ipv4
+n1 | SUCCESS => {
+    "ansible_facts": {
+        "ansible_default_ipv4": {
+            "address": "10.0.10.62",
+            "alias": "eth0",
+            "broadcast": "10.0.10.255",
+            "gateway": "10.0.10.1",
+            "interface": "eth0",
+            "macaddress": "bc:24:11:80:49:29",
+            "mtu": 1500,
+            "netmask": "255.255.255.0",
+            "network": "10.0.10.0",
+            "prefix": "24",
+            "type": "ether"
+        },
+        "discovered_interpreter_python": "/usr/bin/python3"
+    },
+    "changed": false
+}
+n2 | SUCCESS => {
+    "ansible_facts": {
+        "ansible_default_ipv4": {
+            "address": "10.0.10.63",
+            "alias": "eth0",
+            "broadcast": "10.0.10.255",
+            "gateway": "10.0.10.1",
+            "interface": "eth0",
+            "macaddress": "bc:24:11:8c:2d:da",
+            "mtu": 1500,
+            "netmask": "255.255.255.0",
+            "network": "10.0.10.0",
+            "prefix": "24",
+            "type": "ether"
+        },
+        "discovered_interpreter_python": "/usr/bin/python3"
+    },
+    "changed": false
+}
+
+== ansible cluster -a crm_node -l
+n2 | CHANGED | rc=0 >>
+1 n1 member
+2 n2 member
+n1 | CHANGED | rc=0 >>
+1 n1 member
+2 n2 member

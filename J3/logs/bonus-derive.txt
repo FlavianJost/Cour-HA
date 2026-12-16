@@ -1,0 +1,95 @@
+== derive : ansible n2 -a "sed -i s/worker_connections 768/worker_connections 64/ /etc/nginx/nginx.conf"
+n2 | CHANGED | rc=0 >>
+
+
+== n2 : grep worker_connections /etc/nginx/nginx.conf
+n2 | CHANGED | rc=0 >>
+8: 	worker_connections 64;
+
+== ansible-playbook site.yml --check --diff --limit n2
+
+PLAY [Etat attendu des noeuds web Oreade] **************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [n2]
+
+TASK [Collecter l'etat des services] *******************************************
+ok: [n2]
+
+TASK [Appliquer le role web] ***************************************************
+
+TASK [web : Installer les paquets du front web] ********************************
+ok: [n2]
+
+TASK [web : Creer la racine web et le repertoire d'uploads] ********************
+ok: [n2] => (item=/var/www/oreade)
+ok: [n2] => (item=/var/www/oreade/uploads)
+
+TASK [web : Deposer la page applicative] ***************************************
+ok: [n2]
+
+TASK [web : Regler le nombre de connexions par worker nginx] *******************
+--- before: /etc/nginx/nginx.conf (content)
++++ after: /etc/nginx/nginx.conf (content)
+@@ -5,7 +5,7 @@
+ include /etc/nginx/modules-enabled/*.conf;
+ 
+ events {
+- 	worker_connections 64;
++ 	worker_connections 768;
+ 	# multi_accept on;
+ }
+ 
+
+changed: [n2]
+
+TASK [web : Deposer la configuration du site] **********************************
+ok: [n2]
+
+TASK [web : Activer le site Oreade] ********************************************
+ok: [n2]
+
+TASK [web : Desactiver le site par defaut] *************************************
+ok: [n2]
+
+TASK [web : Interdire le demarrage de nginx par systemd (le cluster en a la charge)] ***
+ok: [n2]
+
+TASK [web : Controler la syntaxe de la configuration nginx produite] ***********
+skipping: [n2]
+
+RUNNING HANDLER [web : Recharger nginx] ****************************************
+skipping: [n2]
+
+PLAY RECAP *********************************************************************
+n2                         : ok=10   changed=1    unreachable=0    failed=0    skipped=2    rescued=0    ignored=0   
+
+
+== ansible-playbook site.yml --limit n2 (correction)
+TASK [web : Interdire le demarrage de nginx par systemd (le cluster en a la charge)] ***
+ok: [n2]
+
+TASK [web : Controler la syntaxe de la configuration nginx produite] ***********
+ok: [n2]
+
+RUNNING HANDLER [web : Recharger nginx] ****************************************
+skipping: [n2]
+
+PLAY RECAP *********************************************************************
+n2                         : ok=11   changed=1    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+
+
+== controle : ansible-playbook site.yml --check (tous les hotes)
+PLAY RECAP *********************************************************************
+n1                         : ok=10   changed=0    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+n2                         : ok=10   changed=0    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+
+
+== n2 : grep worker_connections /etc/nginx/nginx.conf
+n2 | CHANGED | rc=0 >>
+8: 	worker_connections 768;
+
+== git log --oneline ; git status --short
+b073373 Secret cluster chiffre
+1529639 OreadeTrack 1.1 - rolling update
+88a64dc Role web Oreade - etat de reference v1.0

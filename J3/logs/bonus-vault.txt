@@ -1,0 +1,30 @@
+== ansible-vault encrypt --output group_vars/cluster_vault.yml /tmp/cluster_vault.yml (contenu en clair : hacluster_password)
+
+== head -1 group_vars/cluster_vault.yml
+$ANSIBLE_VAULT;1.1;AES256
+
+== ansible cluster -m debug -a "msg={{ hacluster_password }}" -e @group_vars/cluster_vault.yml --vault-password-file ~/.vault-pass
+n1 | SUCCESS => {
+    "msg": "Oreade2026!"
+}
+n2 | SUCCESS => {
+    "msg": "Oreade2026!"
+}
+
+== recherche du mot de passe en clair dans le depot (hors .git)
+aucune occurrence en clair
+
+== ansible.cfg : ajout de vault_password_file (mot de passe hors depot)
+[defaults]
+inventory = inventory/hosts.yml
+vault_password_file = /home/oreade/.vault-pass
+remote_user = ansible
+host_key_checking = False
+retry_files_enabled = False
+interpreter_python = auto_silent
+
+
+== git add -A && git commit
+b073373 Secret cluster chiffre
+1529639 OreadeTrack 1.1 - rolling update
+88a64dc Role web Oreade - etat de reference v1.0
