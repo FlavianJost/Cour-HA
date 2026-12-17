@@ -1,0 +1,68 @@
+TP4 - Lot 1 : installation du serveur Zabbix 7.0 sur adm (10.0.10.61)
+=======================================================================
+Date du releve : 2026-12-17 11:46:18 UTC
+Sortie brute complete : travail/preuves/tp4-install-collecte.txt
+
+Etapes realisees (Mission 1 du TP4)
+-----------------------------------
+- Depot Zabbix 7.0 : zabbix-release_7.0-5+debian12_all.deb (repo.zabbix.com)
+- Paquets : mariadb-server, zabbix-server-mysql, zabbix-frontend-php,
+  zabbix-nginx-conf, zabbix-sql-scripts, zabbix-agent2, zabbix-get, locales
+- Base MariaDB "zabbix" creee, schema importe (server.sql.gz), 203 tables
+- /etc/zabbix/zabbix.conf.php cree (base zabbix, serveur Zabbix local,
+  nom affiche : "OreadeTrack - Supervision")
+- Frontend nginx : /etc/zabbix/nginx.conf -> listen 8080, server_name _
+- Locales generees : en_US.UTF-8, fr_FR.UTF-8
+- Agent local adm : Server=127.0.0.1,10.0.10.61
+- Mise en ecoute : le port 8080 etait pris par l'ancien repartiteur TP1
+  (oreade-lb) ; son lien a ete deplace dans /root/monitoring-prep/
+  oreade-lb.disabled pour laisser 8080 au frontend Zabbix.
+- MariaDB ne demarrait pas en conteneur LXC (mount namespacing) : drop-in
+  /etc/systemd/system/mariadb.service.d/10-lxc.conf (ProtectSystem=false,
+  ProtectHome=false, ProtectControlGroups=false), puis systemctl daemon-reload.
+
+1. Ports en ecoute (ss -lntp | grep -E ':(8080|10051|3306|10050) ')
+---------------------------------------------------------------------
+LISTEN 0      60         127.0.0.1:3306       0.0.0.0:*    users:(("mariadbd",pid=47010,fd=21))
+LISTEN 0      4096         0.0.0.0:10051      0.0.0.0:*    users:(("zabbix_server", pid 47242..47325, fd=10))   [traces serveur]
+LISTEN 0      511          0.0.0.0:8080       0.0.0.0:*    users:(("nginx",pid=47571,fd=11),("nginx",pid=172,fd=11))
+LISTEN 0      4096               *:10050            *:*    users:(("zabbix_agent2",pid=49338,fd=7))
+
+(Les lignes brutes listent tous les processus zabbix_server sur 10051 ;
+elles sont ici resumees pour la lisibilite. Le detail est dans la sortie brute.)
+
+2. Fin du journal /var/log/zabbix/zabbix_server.log
+----------------------------------------------------
+ 47318:20261217:101922.289 Zabbix agent item "system.cpu.num" on host "n2" failed: first network error, wait for 15 seconds
+ 47318:20261217:101924.289 Zabbix agent item "system.users.num" on host "adm" failed: another network error, wait for 15 seconds
+ 47318:20261217:101927.289 resuming Zabbix agent checks on host "n1": connection restored
+ 47318:20261217:101937.290 resuming Zabbix agent checks on host "n2": connection restored
+ 47318:20261217:101939.289 temporarily disabling Zabbix agent checks on host "adm": interface unavailable
+ 47318:20261217:102240.289 enabling Zabbix agent checks on host "adm": interface became available
+ 47318:20261217:102243.325 Zabbix agent item "system.cpu.util[,nice]" on host "adm" failed: first network error, wait for 15 seconds
+ 47318:20261217:102258.290 resuming Zabbix agent checks on host "adm": connection restored
+ 47257:20261217:103230.331 executing housekeeper
+ 47257:20261217:103230.343 housekeeper [deleted 0 hist/trends, 0 items/triggers, 0 events, 0 problems, 0 sessions, 0 alarms, 0 audit, 0 autoreg_host, 0 records, 0 sets in 0.011832 sec, idle for 1 hour(s)]
+ 47257:20261217:113230.444 executing housekeeper
+ 47257:20261217:113230.462 housekeeper [deleted 63 hist/trends, 0 items/triggers, 0 events, 0 problems, 0 sessions, 0 alarms, 0 audit, 0 autoreg_host, 0 records, 0 sets in 0.017551 sec, idle for 1 hour(s)]
+
+Note : les lignes 10:19 montrent une indisponibilite temporaire de l'interface
+de l'agent adm, suivie d'un retour a la normale ("connection restored").
+Le serveur Zabbix tourne depuis (housekeeper horaire a 10:32 et 11:32).
+
+3. Comptage des tables et version du schema
+-------------------------------------------
+$ mysql -N -e "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='zabbix';"
+203
+$ mysql -N -e "SELECT mandatory FROM zabbix.dbversion;"
+7000000
+
+4. Verification du frontend
+---------------------------
+$ curl -sI http://127.0.0.1:8080/
+HTTP/1.1 200 OK
+Server: nginx/1.22.1
+Date: Thu, 17 Dec 2026 11:46:18 GMT
+
+Utilisation : http://10.0.10.61:8080 (compte Admin, mot de passe change a la
+premiere connexion ; le mot de passe n'est pas ecrit dans ce rendu).

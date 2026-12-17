@@ -1,0 +1,61 @@
+TP4 - Lot 2 : agents deployes par Ansible (role monitoring)
+===========================================================
+Date du releve : 2026-12-17 11:48 UTC
+Sortie brute : travail/preuves/tp4-agents-collecte.txt
+
+1. Les quatre sorties zabbix_get (depuis adm, apres deploiement du role)
+-----------------------------------------------------------------------
+$ zabbix_get -s 10.0.10.62 -k cluster.nodes.online
+2
+$ zabbix_get -s 10.0.10.62 -k cluster.vip.local
+1
+$ zabbix_get -s 10.0.10.63 -k cluster.nodes.online
+2
+$ zabbix_get -s 10.0.10.63 -k cluster.vip.local
+0
+
+Lecture : n1 et n2 voient 2 noeuds en ligne (pcs status), et seule n1 porte
+la VIP 10.0.10.240.
+
+2. git log --oneline (depot ~/oreade-infra sur adm)
+---------------------------------------------------
+57b4ead Role monitoring - depot Zabbix idempotent en mode check
+e696dc0 Role monitoring - agents Zabbix 2 et cles cluster
+b073373 Secret cluster chiffre
+1529639 OreadeTrack 1.1 - rolling update
+88a64dc Role web Oreade - etat de reference v1.0
+
+Le role monitoring est commite avec un message explicite (e696dc0). Le commit
+57b4ead corrige un defaut d'idempotence en mode --check : le telechargement
+du paquet de depot Zabbix etait signale "changed" a tort ; il n'est maintenant
+fait que si le paquet zabbix-release n'est pas deja installe.
+
+3. Preuve d'idempotence : deuxieme passage de site.yml
+-------------------------------------------------------
+$ runuser -u oreade -- bash -lc 'cd ~/oreade-infra && ansible-playbook site.yml'
+...
+PLAY RECAP *********************************************************************
+n1                         : ok=18   changed=0    unreachable=0    failed=0    skipped=3    rescued=0    ignored=0
+n2                         : ok=18   changed=0    unreachable=0    failed=0    skipped=3    rescued=0    ignored=0
+
+4. Preuve de conformite en mode check
+-------------------------------------
+$ runuser -u oreade -- bash -lc 'cd ~/oreade-infra && ansible-playbook site.yml --check --diff'
+...
+PLAY RECAP *********************************************************************
+n1                         : ok=17   changed=0    unreachable=0    failed=0    skipped=4    rescued=0    ignored=0
+n2                         : ok=17   changed=0    unreachable=0    failed=0    skipped=4    rescued=0    ignored=0
+
+(0 ligne "changed:" dans la sortie complete apres correction d'ORE-2043.)
+
+5. Contenu du role monitoring (fichiers)
+----------------------------------------
+roles/monitoring/defaults/main.yml            : version Zabbix 7.0, URL du depot, serveur 10.0.10.61, timeout
+roles/monitoring/tasks/main.yml               : depot 7.0, zabbix-agent2, templates, sudoers, service au boot
+roles/monitoring/templates/zabbix_agent2.conf.j2 : Server/ServerActive 10.0.10.61, Hostname = inventaire, Include cluster
+roles/monitoring/templates/oreade-cluster.conf.j2 :
+  cluster.nodes.online = sudo -n /usr/sbin/pcs status | sed ... "Online: [..]" | wc -w
+  cluster.vip.local    = ip -4 -o addr show | grep -qw 10.0.10.240 && echo 1 || echo 0
+roles/monitoring/templates/zabbix-cluster.sudoers.j2 :
+  zabbix ALL=(root) NOPASSWD: /usr/sbin/pcs status
+roles/monitoring/handlers/main.yml            : Redemarrer zabbix-agent2 (sur changement de template)
