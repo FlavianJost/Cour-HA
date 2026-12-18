@@ -1,0 +1,63 @@
+---
+# Role monitoring OreadeTrack : agent Zabbix 2 sur les noeuds du cluster (n1, n2)
+# + cles maison cluster.nodes.online et cluster.vip.local.
+- name: Lire les paquets deja installes
+  ansible.builtin.package_facts:
+    manager: auto
+
+- name: Telecharger le paquet de depot Zabbix
+  ansible.builtin.get_url:
+    url: "{{ zabbix_release_url }}"
+    dest: "{{ zabbix_release_deb }}"
+    mode: "0644"
+  when: "'zabbix-release' not in ansible_facts.packages"
+
+- name: Installer le depot Zabbix 7.0
+  ansible.builtin.apt:
+    deb: "{{ zabbix_release_deb }}"
+  when: "'zabbix-release' not in ansible_facts.packages"
+  register: zabbix_repo
+
+- name: Rafraichir le cache apt apres ajout du depot
+  ansible.builtin.apt:
+    update_cache: true
+  when: zabbix_repo is changed
+
+- name: Installer l'agent Zabbix 2
+  ansible.builtin.apt:
+    name: zabbix-agent2
+    state: present
+    cache_valid_time: 3600
+
+- name: Configurer l'agent Zabbix 2
+  ansible.builtin.template:
+    src: zabbix_agent2.conf.j2
+    dest: /etc/zabbix/zabbix_agent2.conf
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Redemarrer zabbix-agent2
+
+- name: Deposer les cles maison du cluster
+  ansible.builtin.template:
+    src: oreade-cluster.conf.j2
+    dest: /etc/zabbix/zabbix_agent2.d/oreade-cluster.conf
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Redemarrer zabbix-agent2
+
+- name: Autoriser l'agent a lire l'etat du cluster (pcs status)
+  ansible.builtin.template:
+    src: zabbix-cluster.sudoers.j2
+    dest: /etc/sudoers.d/zabbix-cluster
+    owner: root
+    group: root
+    mode: "0440"
+    validate: visudo -cf %s
+
+- name: Demarrer l'agent Zabbix 2 au boot
+  ansible.builtin.systemd:
+    name: zabbix-agent2
+    enabled: true
+    state: started

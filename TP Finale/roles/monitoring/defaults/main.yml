@@ -1,0 +1,9 @@
+---
+# Valeurs par defaut du role monitoring (projet J4-J5).
+zabbix_version: "7.0"
+zabbix_release_url: "https://repo.zabbix.com/zabbix/7.0/debian/pool/main/z/zabbix-release/zabbix-release_latest_7.0+debian12_all.deb"
+zabbix_release_deb: /var/cache/zabbix-release.deb
+zabbix_agent_server: "10.0.10.61"
+zabbix_agent_serveractive: "10.0.10.61"
+zabbix_agent_hostname: "{{ inventory_hostname }}"
+zabbix_agent_timeout: 10

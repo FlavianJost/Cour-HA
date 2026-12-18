@@ -1,0 +1,12 @@
+---
+galaxy_info:
+  role_name: monitoring
+  author: Oreade Ops
+  description: Deploie l'agent Zabbix 2 et les cles maison du cluster OreadeTrack (noeuds en ligne, porteur de la VIP)
+  license: MIT
+  min_ansible_version: "2.14"
+  platforms:
+    - name: Debian
+      versions:
+        - bookworm
+dependencies: []

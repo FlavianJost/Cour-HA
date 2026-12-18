@@ -1,0 +1,493 @@
+2026-12-17 10:50:53 UTC | oreade-astreinte@oreade.lab | [PROBLEME] Disaster: OreadeTrack - VIP indisponible
+Alerte OreadeTrack
+Declencheur : OreadeTrack - VIP indisponible
+Gravite : Disaster
+Hote : adm - serveur Zabbix
+Depuis : 2026.12.17 10:50:53 (duree : 0s)
+Valeur : OreadeTrack - VIP joignable (TCP 80) = 0
+Fiche reflexe : ~/oreade-infra/rendu/projet-runbook.md
+---
+2026-12-17 10:50:58 UTC | oreade-astreinte@oreade.lab | [PROBLEME] Disaster: OreadeTrack - split-brain suspecte
+Alerte OreadeTrack
+Declencheur : OreadeTrack - split-brain suspecte
+Gravite : Disaster
+Hote : n1 - noeud web
+Depuis : 2026.12.17 10:50:58 (duree : 0s)
+Valeur : Cluster - porteur de la VIP (n1) = 0
+Fiche reflexe : ~/oreade-infra/rendu/projet-runbook.md
+---
+2026-12-17 10:53:20 UTC | oreade-astreinte@oreade.lab | [RESOLU] OreadeTrack - VIP indisponible
+Alerte OreadeTrack resolue
+Declencheur : OreadeTrack - VIP indisponible
+Hote : adm - serveur Zabbix
+Debut : 2026.12.17 10:50:53
+Resolution : 2026.12.17 10:53:20
+Duree : 2m 27s
+---
+2026-12-17 10:53:28 UTC | oreade-astreinte@oreade.lab | [RESOLU] OreadeTrack - split-brain suspecte
+Alerte OreadeTrack resolue
+Declencheur : OreadeTrack - split-brain suspecte
+Hote : n1 - noeud web
+Debut : 2026.12.17 10:50:58
+Resolution : 2026.12.17 10:53:28
+Duree : 2m 30s
+---
+2026-12-17 10:53:28 UTC | oreade-astreinte@oreade.lab | [PROBLEME] Warning: OreadeTrack - bascule de la VIP
+Alerte OreadeTrack
+Declencheur : OreadeTrack - bascule de la VIP
+Gravite : Warning
+Hote : n1 - noeud web
+Depuis : 2026.12.17 10:53:28 (duree : 0s)
+Valeur : Cluster - porteur de la VIP (n1) = 1
+Fiche reflexe : ~/oreade-infra/rendu/projet-runbook.md
+---
+2026-12-17 10:53:58 UTC | oreade-astreinte@oreade.lab | [RESOLU] OreadeTrack - bascule de la VIP
+Alerte OreadeTrack resolue
+Declencheur : OreadeTrack - bascule de la VIP
+Hote : n1 - noeud web
+Debut : 2026.12.17 10:53:28
+Resolution : 2026.12.17 10:53:58
+Duree : 30s
+---
+2026-12-17 10:56:04 UTC | oreade-astreinte@oreade.lab | [PROBLEME] Average: OreadeTrack - page lente (temps de reponse > 1 s)
+Alerte OreadeTrack
+Declencheur : OreadeTrack - page lente (temps de reponse > 1 s)
+Gravite : Average
+Hote : adm - serveur Zabbix
+Depuis : 2026.12.17 10:56:04 (duree : 0s)
+Valeur : Response time for step "health" of scenario "oreade_health". = 3s
+Fiche reflexe : ~/oreade-infra/rendu/projet-runbook.md
+---
+2026-12-17 10:57:31 UTC | oreade-astreinte@oreade.lab | [RESOLU] OreadeTrack - page lente (temps de reponse > 1 s)
+Alerte OreadeTrack resolue
+Declencheur : OreadeTrack - page lente (temps de reponse > 1 s)
+Hote : adm - serveur Zabbix
+Debut : 2026.12.17 10:56:04
+Resolution : 2026.12.17 10:57:31
+Duree : 1m 27s
+---
+2026-12-17 10:59:58 UTC | oreade-astreinte@oreade.lab | [PROBLEME] Disaster: OreadeTrack - split-brain suspecte
+Alerte OreadeTrack
+Declencheur : OreadeTrack - split-brain suspecte
+Gravite : Disaster
+Hote : n1 - noeud web
+Depuis : 2026.12.17 10:59:58 (duree : 0s)
+Valeur : Cluster - porteur de la VIP (n1) = 0
+Fiche reflexe : ~/oreade-infra/rendu/projet-runbook.md
+---
+2026-12-17 11:00:00 UTC | oreade-astreinte@oreade.lab | [RESOLU] OreadeTrack - split-brain suspecte
+Alerte OreadeTrack resolue
+Declencheur : OreadeTrack - split-brain suspecte
+Hote : n1 - noeud web
+Debut : 2026.12.17 10:59:58
+Resolution : 2026.12.17 11:00:00
+Duree : 2s
+---
+2026-12-17 11:00:00 UTC | oreade-astreinte@oreade.lab | [PROBLEME] Warning: OreadeTrack - bascule de la VIP
+Alerte OreadeTrack
+Declencheur : OreadeTrack - bascule de la VIP
+Gravite : Warning
+Hote : n2 - noeud web
+Depuis : 2026.12.17 11:00:00 (duree : 0s)
+Valeur : Cluster - porteur de la VIP (n2) = 1
+Fiche reflexe : ~/oreade-infra/rendu/projet-runbook.md
+---
+2026-12-17 11:01:58 UTC | oreade-astreinte@oreade.lab | [PROBLEME] Disaster: OreadeTrack - split-brain suspecte
+Alerte OreadeTrack
+Declencheur : OreadeTrack - split-brain suspecte
+Gravite : Disaster
+Hote : n1 - noeud web
+Depuis : 2026.12.17 11:01:58 (duree : 0s)
+Valeur : Cluster - porteur de la VIP (n1) = 1
+Fiche reflexe : ~/oreade-infra/rendu/projet-runbook.md
+---
+2026-12-17 11:02:00 UTC | oreade-astreinte@oreade.lab | [RESOLU] OreadeTrack - split-brain suspecte
+Alerte OreadeTrack resolue
+Declencheur : OreadeTrack - split-brain suspecte
+Hote : n1 - noeud web
+Debut : 2026.12.17 11:01:58
+Resolution : 2026.12.17 11:02:00
+Duree : 2s
+---
+2026-12-17 11:02:00 UTC | oreade-astreinte@oreade.lab | [RESOLU] OreadeTrack - bascule de la VIP
+Alerte OreadeTrack resolue
+Declencheur : OreadeTrack - bascule de la VIP
+Hote : n2 - noeud web
+Debut : 2026.12.17 11:00:00
+Resolution : 2026.12.17 11:02:00
+Duree : 2m 0s
+---
+2026-12-17 11:05:24 UTC | oreade-astreinte@oreade.lab | [PROBLEME] Disaster: OreadeTrack - VIP indisponible
+Alerte OreadeTrack
+Declencheur : OreadeTrack - VIP indisponible
+Gravite : Disaster
+Hote : adm - serveur Zabbix
+Depuis : 2026.12.17 11:05:23 (duree : 1s)
+Valeur : OreadeTrack - VIP joignable (TCP 80) = 0
+Fiche reflexe : ~/oreade-infra/rendu/projet-runbook.md
+---
+2026-12-17 11:07:20 UTC | oreade-astreinte@oreade.lab | [RESOLU] OreadeTrack - VIP indisponible
+Alerte OreadeTrack resolue
+Declencheur : OreadeTrack - VIP indisponible
+Hote : adm - serveur Zabbix
+Debut : 2026.12.17 11:05:23
+Resolution : 2026.12.17 11:07:20
+Duree : 1m 57s
+---
+2026-12-17 11:10:27 UTC | oreade-astreinte@oreade.lab | [PROBLEME] High: OreadeTrack - cluster degrade
+Alerte OreadeTrack
+Declencheur : OreadeTrack - cluster degrade
+Gravite : High
+Hote : n1 - noeud web
+Depuis : 2026.12.17 11:10:27 (duree : 0s)
+Valeur : Cluster - noeuds en ligne (vu par n1) = 1
+Fiche reflexe : ~/oreade-infra/rendu/projet-runbook.md
+---
+2026-12-17 11:10:30 UTC | oreade-astreinte@oreade.lab | [PROBLEME] Disaster: OreadeTrack - split-brain suspecte
+Alerte OreadeTrack
+Declencheur : OreadeTrack - split-brain suspecte
+Gravite : Disaster
+Hote : n1 - noeud web
+Depuis : 2026.12.17 11:10:30 (duree : 0s)
+Valeur : Cluster - porteur de la VIP (n1) = 1
+Fiche reflexe : ~/oreade-infra/rendu/projet-runbook.md
+---
+2026-12-17 11:15:23 UTC | oreade-astreinte@oreade.lab | [PROBLEME] Disaster: OreadeTrack - VIP indisponible
+Alerte OreadeTrack
+Declencheur : OreadeTrack - VIP indisponible
+Gravite : Disaster
+Hote : adm - serveur Zabbix
+Depuis : 2026.12.17 11:15:23 (duree : 0s)
+Valeur : OreadeTrack - VIP joignable (TCP 80) = 0
+Fiche reflexe : ~/oreade-infra/rendu/projet-runbook.md
+---
+2026-12-17 11:15:30 UTC | oreade-astreinte@oreade.lab | [RESOLU] OreadeTrack - split-brain suspecte
+Alerte OreadeTrack resolue
+Declencheur : OreadeTrack - split-brain suspecte
+Hote : n1 - noeud web
+Debut : 2026.12.17 11:10:30
+Resolution : 2026.12.17 11:15:30
+Duree : 5m 0s
+---
+2026-12-17 11:15:51 UTC | oreade-astreinte@oreade.lab | [RESOLU] OreadeTrack - VIP indisponible
+Alerte OreadeTrack resolue
+Declencheur : OreadeTrack - VIP indisponible
+Hote : adm - serveur Zabbix
+Debut : 2026.12.17 11:15:23
+Resolution : 2026.12.17 11:15:51
+Duree : 28s
+---
+2026-12-17 11:20:30 UTC | oreade-astreinte@oreade.lab | [RESOLU] OreadeTrack - cluster degrade
+Alerte OreadeTrack resolue
+Declencheur : OreadeTrack - cluster degrade
+Hote : n1 - noeud web
+Debut : 2026.12.17 11:10:27
+Resolution : 2026.12.17 11:20:29
+Duree : 10m 2s
+---
+2026-12-17 11:26:58 UTC | oreade-astreinte@oreade.lab | [PROBLEME] Disaster: OreadeTrack - split-brain suspecte
+Alerte OreadeTrack
+Declencheur : OreadeTrack - split-brain suspecte
+Gravite : Disaster
+Hote : n1 - noeud web
+Depuis : 2026.12.17 11:26:58 (duree : 0s)
+Valeur : Cluster - porteur de la VIP (n1) = 0
+Fiche reflexe : ~/oreade-infra/rendu/projet-runbook.md
+---
+2026-12-17 11:27:00 UTC | oreade-astreinte@oreade.lab | [RESOLU] OreadeTrack - split-brain suspecte
+Alerte OreadeTrack resolue
+Declencheur : OreadeTrack - split-brain suspecte
+Hote : n1 - noeud web
+Debut : 2026.12.17 11:26:58
+Resolution : 2026.12.17 11:27:00
+Duree : 2s
+---
+2026-12-17 11:27:00 UTC | oreade-astreinte@oreade.lab | [PROBLEME] Warning: OreadeTrack - bascule de la VIP
+Alerte OreadeTrack
+Declencheur : OreadeTrack - bascule de la VIP
+Gravite : Warning
+Hote : n2 - noeud web
+Depuis : 2026.12.17 11:27:00 (duree : 0s)
+Valeur : Cluster - porteur de la VIP (n2) = 1
+Fiche reflexe : ~/oreade-infra/rendu/projet-runbook.md
+---
+2026-12-17 11:38:28 UTC | oreade-astreinte@oreade.lab | [PROBLEME] Disaster: OreadeTrack - split-brain suspecte
+Alerte OreadeTrack
+Declencheur : OreadeTrack - split-brain suspecte
+Gravite : Disaster
+Hote : n1 - noeud web
+Depuis : 2026.12.17 11:38:28 (duree : 0s)
+Valeur : Cluster - porteur de la VIP (n1) = 1
+Fiche reflexe : ~/oreade-infra/rendu/projet-runbook.md
+---
+2026-12-17 11:38:30 UTC | oreade-astreinte@oreade.lab | [RESOLU] OreadeTrack - split-brain suspecte
+Alerte OreadeTrack resolue
+Declencheur : OreadeTrack - split-brain suspecte
+Hote : n1 - noeud web
+Debut : 2026.12.17 11:38:28
+Resolution : 2026.12.17 11:38:30
+Duree : 2s
+---
+2026-12-17 11:38:30 UTC | oreade-astreinte@oreade.lab | [RESOLU] OreadeTrack - bascule de la VIP
+Alerte OreadeTrack resolue
+Declencheur : OreadeTrack - bascule de la VIP
+Hote : n2 - noeud web
+Debut : 2026.12.17 11:27:00
+Resolution : 2026.12.17 11:38:30
+Duree : 11m 30s
+---
+2026-12-17 12:39:34 UTC | oreade-astreinte@oreade.lab | [PROBLEME] Warning: OreadeTrack - disque n1 presque plein (> 80 %)
+Alerte OreadeTrack
+Declencheur : OreadeTrack - disque n1 presque plein (> 80 %)
+Gravite : Warning
+Hote : n1 - noeud web
+Depuis : 2026.12.17 12:39:34 (duree : 0s)
+Valeur : FS [/]: Space: Used, in % = 28.85 %
+Fiche reflexe : ~/oreade-infra/rendu/projet-runbook.md
+---
+2026-12-17 12:40:34 UTC | oreade-astreinte@oreade.lab | [RESOLU] OreadeTrack - disque n1 presque plein (> 80 %)
+Alerte OreadeTrack resolue
+Declencheur : OreadeTrack - disque n1 presque plein (> 80 %)
+Hote : n1 - noeud web
+Debut : 2026.12.17 12:39:34
+Resolution : 2026.12.17 12:40:34
+Duree : 1m 0s
+---
+2026-12-17 12:41:28 UTC | oreade-astreinte@oreade.lab | [PROBLEME] Disaster: OreadeTrack - split-brain suspecte
+Alerte OreadeTrack
+Declencheur : OreadeTrack - split-brain suspecte
+Gravite : Disaster
+Hote : n1 - noeud web
+Depuis : 2026.12.17 12:41:28 (duree : 0s)
+Valeur : Cluster - porteur de la VIP (n1) = 0
+Fiche reflexe : ~/oreade-infra/rendu/projet-runbook.md
+---
+2026-12-17 12:41:30 UTC | oreade-astreinte@oreade.lab | [RESOLU] OreadeTrack - split-brain suspecte
+Alerte OreadeTrack resolue
+Declencheur : OreadeTrack - split-brain suspecte
+Hote : n1 - noeud web
+Debut : 2026.12.17 12:41:28
+Resolution : 2026.12.17 12:41:30
+Duree : 2s
+---
+2026-12-17 12:41:30 UTC | oreade-astreinte@oreade.lab | [PROBLEME] Warning: OreadeTrack - bascule de la VIP
+Alerte OreadeTrack
+Declencheur : OreadeTrack - bascule de la VIP
+Gravite : Warning
+Hote : n2 - noeud web
+Depuis : 2026.12.17 12:41:30 (duree : 0s)
+Valeur : Cluster - porteur de la VIP (n2) = 1
+Fiche reflexe : ~/oreade-infra/rendu/projet-runbook.md
+---
+2026-12-17 12:42:58 UTC | oreade-astreinte@oreade.lab | [PROBLEME] Disaster: OreadeTrack - split-brain suspecte
+Alerte OreadeTrack
+Declencheur : OreadeTrack - split-brain suspecte
+Gravite : Disaster
+Hote : n1 - noeud web
+Depuis : 2026.12.17 12:42:58 (duree : 0s)
+Valeur : Cluster - porteur de la VIP (n1) = 1
+Fiche reflexe : ~/oreade-infra/rendu/projet-runbook.md
+---
+2026-12-17 12:43:00 UTC | oreade-astreinte@oreade.lab | [RESOLU] OreadeTrack - split-brain suspecte
+Alerte OreadeTrack resolue
+Declencheur : OreadeTrack - split-brain suspecte
+Hote : n1 - noeud web
+Debut : 2026.12.17 12:42:58
+Resolution : 2026.12.17 12:43:00
+Duree : 2s
+---
+2026-12-17 12:43:00 UTC | oreade-astreinte@oreade.lab | [RESOLU] OreadeTrack - bascule de la VIP
+Alerte OreadeTrack resolue
+Declencheur : OreadeTrack - bascule de la VIP
+Hote : n2 - noeud web
+Debut : 2026.12.17 12:41:30
+Resolution : 2026.12.17 12:43:00
+Duree : 1m 30s
+---
+2026-12-17 12:59:28 UTC | oreade-astreinte@oreade.lab | [PROBLEME] High: OreadeTrack - cluster degrade
+Alerte OreadeTrack
+Declencheur : OreadeTrack - cluster degrade
+Gravite : High
+Hote : n1 - noeud web
+Depuis : 2026.12.17 12:59:27 (duree : 1s)
+Valeur : Cluster - noeuds en ligne (vu par n1) = 1
+Fiche reflexe : ~/oreade-infra/rendu/projet-runbook.md
+---
+2026-12-17 12:59:30 UTC | oreade-astreinte@oreade.lab | [PROBLEME] Disaster: OreadeTrack - split-brain suspecte
+Alerte OreadeTrack
+Declencheur : OreadeTrack - split-brain suspecte
+Gravite : Disaster
+Hote : n1 - noeud web
+Depuis : 2026.12.17 12:59:30 (duree : 0s)
+Valeur : Cluster - porteur de la VIP (n1) = 1
+Fiche reflexe : ~/oreade-infra/rendu/projet-runbook.md
+---
+2026-12-17 13:05:28 UTC | oreade-astreinte@oreade.lab | [RESOLU] OreadeTrack - split-brain suspecte
+Alerte OreadeTrack resolue
+Declencheur : OreadeTrack - split-brain suspecte
+Hote : n1 - noeud web
+Debut : 2026.12.17 12:59:30
+Resolution : 2026.12.17 13:05:28
+Duree : 5m 58s
+---
+2026-12-17 13:05:28 UTC | oreade-astreinte@oreade.lab | [PROBLEME] Warning: OreadeTrack - bascule de la VIP
+Alerte OreadeTrack
+Declencheur : OreadeTrack - bascule de la VIP
+Gravite : Warning
+Hote : n2 - noeud web
+Depuis : 2026.12.17 13:05:28 (duree : 0s)
+Valeur : Cluster - porteur de la VIP (n2) = 1
+Fiche reflexe : ~/oreade-infra/rendu/projet-runbook.md
+---
+2026-12-17 13:06:15 UTC | oreade-astreinte@oreade.lab | [PROBLEME] Warning: Linux: Number of installed packages has been changed
+Alerte OreadeTrack
+Declencheur : Linux: Number of installed packages has been changed
+Gravite : Warning
+Hote : adm - serveur Zabbix
+Depuis : 2026.12.17 13:06:15 (duree : 0s)
+Valeur : Number of installed packages = 562
+Fiche reflexe : ~/oreade-infra/rendu/projet-runbook.md
+---
+2026-12-17 13:07:26 UTC | oreade-astreinte@oreade.lab | [PROBLEME] Warning: Linux: Number of installed packages has been changed
+Alerte OreadeTrack
+Declencheur : Linux: Number of installed packages has been changed
+Gravite : Warning
+Hote : n1 - noeud web
+Depuis : 2026.12.17 13:07:26 (duree : 0s)
+Valeur : Number of installed packages = 414
+Fiche reflexe : ~/oreade-infra/rendu/projet-runbook.md
+---
+2026-12-17 13:07:50 UTC | oreade-astreinte@oreade.lab | [PROBLEME] Disaster: OreadeTrack - VIP indisponible
+Alerte OreadeTrack
+Declencheur : OreadeTrack - VIP indisponible
+Gravite : Disaster
+Hote : adm - serveur Zabbix
+Depuis : 2026.12.17 13:07:50 (duree : 0s)
+Valeur : OreadeTrack - VIP joignable (TCP 80) = 0
+Fiche reflexe : ~/oreade-infra/rendu/projet-runbook.md
+---
+2026-12-17 13:07:58 UTC | oreade-astreinte@oreade.lab | [PROBLEME] Disaster: OreadeTrack - split-brain suspecte
+Alerte OreadeTrack
+Declencheur : OreadeTrack - split-brain suspecte
+Gravite : Disaster
+Hote : n1 - noeud web
+Depuis : 2026.12.17 13:07:58 (duree : 0s)
+Valeur : Cluster - porteur de la VIP (n1) = 1
+Fiche reflexe : ~/oreade-infra/rendu/projet-runbook.md
+---
+2026-12-17 13:08:00 UTC | oreade-astreinte@oreade.lab | [RESOLU] OreadeTrack - cluster degrade
+Alerte OreadeTrack resolue
+Declencheur : OreadeTrack - cluster degrade
+Hote : n1 - noeud web
+Debut : 2026.12.17 12:59:27
+Resolution : 2026.12.17 13:07:59
+Duree : 8m 32s
+---
+2026-12-17 13:08:00 UTC | oreade-astreinte@oreade.lab | [RESOLU] OreadeTrack - split-brain suspecte
+Alerte OreadeTrack resolue
+Declencheur : OreadeTrack - split-brain suspecte
+Hote : n1 - noeud web
+Debut : 2026.12.17 13:07:58
+Resolution : 2026.12.17 13:08:00
+Duree : 2s
+---
+2026-12-17 13:08:20 UTC | oreade-astreinte@oreade.lab | [RESOLU] OreadeTrack - VIP indisponible
+Alerte OreadeTrack resolue
+Declencheur : OreadeTrack - VIP indisponible
+Hote : adm - serveur Zabbix
+Debut : 2026.12.17 13:07:50
+Resolution : 2026.12.17 13:08:20
+Duree : 30s
+---
+2026-12-17 13:08:28 UTC | oreade-astreinte@oreade.lab | [RESOLU] OreadeTrack - bascule de la VIP
+Alerte OreadeTrack resolue
+Declencheur : OreadeTrack - bascule de la VIP
+Hote : n2 - noeud web
+Debut : 2026.12.17 13:05:28
+Resolution : 2026.12.17 13:08:28
+Duree : 3m 0s
+---
+2026-12-17 13:08:37 UTC | oreade-astreinte@oreade.lab | [PROBLEME] Warning: Linux: Number of installed packages has been changed
+Alerte OreadeTrack
+Declencheur : Linux: Number of installed packages has been changed
+Gravite : Warning
+Hote : n2 - noeud web
+Depuis : 2026.12.17 13:08:37 (duree : 0s)
+Valeur : Number of installed packages = 414
+Fiche reflexe : ~/oreade-infra/rendu/projet-runbook.md
+---
+2026-12-17 13:09:57 UTC | oreade-astreinte@oreade.lab | [PROBLEME] High: OreadeTrack - cluster degrade
+Alerte OreadeTrack
+Declencheur : OreadeTrack - cluster degrade
+Gravite : High
+Hote : n1 - noeud web
+Depuis : 2026.12.17 13:09:57 (duree : 0s)
+Valeur : Cluster - noeuds en ligne (vu par n1) = 1
+Fiche reflexe : ~/oreade-infra/rendu/projet-runbook.md
+---
+2026-12-17 13:17:10 UTC | oreade-astreinte@oreade.lab | [RESOLU] Linux: Number of installed packages has been changed
+Alerte OreadeTrack resolue
+Declencheur : Linux: Number of installed packages has been changed
+Hote : adm - serveur Zabbix
+Debut : 2026.12.17 13:06:15
+Resolution : 2026.12.17 13:17:10
+Duree : 10m 55s
+---
+2026-12-17 13:17:10 UTC | oreade-astreinte@oreade.lab | [RESOLU] Linux: Number of installed packages has been changed
+Alerte OreadeTrack resolue
+Declencheur : Linux: Number of installed packages has been changed
+Hote : n1 - noeud web
+Debut : 2026.12.17 13:07:26
+Resolution : 2026.12.17 13:17:10
+Duree : 9m 44s
+---
+2026-12-17 13:17:10 UTC | oreade-astreinte@oreade.lab | [RESOLU] Linux: Number of installed packages has been changed
+Alerte OreadeTrack resolue
+Declencheur : Linux: Number of installed packages has been changed
+Hote : n2 - noeud web
+Debut : 2026.12.17 13:08:37
+Resolution : 2026.12.17 13:17:10
+Duree : 8m 33s
+---
+2026-12-17 13:17:29 UTC | oreade-astreinte@oreade.lab | [RESOLU] OreadeTrack - cluster degrade
+Alerte OreadeTrack resolue
+Declencheur : OreadeTrack - cluster degrade
+Hote : n1 - noeud web
+Debut : 2026.12.17 13:09:57
+Resolution : 2026.12.17 13:17:29
+Duree : 7m 32s
+---
+2026-12-17 14:18:34 UTC | oreade-astreinte@oreade.lab | [PROBLEME] High: OreadeTrack - disque n1 plein (> 90 %)
+Alerte OreadeTrack
+Declencheur : OreadeTrack - disque n1 plein (> 90 %)
+Gravite : High
+Hote : n1 - noeud web
+Depuis : 2026.12.17 14:18:34 (duree : 0s)
+Valeur : FS [/]: Space: Used, in % = 29.09 %
+Fiche reflexe : ~/oreade-infra/rendu/projet-runbook.md
+---
+2026-12-17 14:19:34 UTC | oreade-astreinte@oreade.lab | [PROBLEME] Warning: OreadeTrack - disque n1 presque plein (> 80 %)
+Alerte OreadeTrack
+Declencheur : OreadeTrack - disque n1 presque plein (> 80 %)
+Gravite : Warning
+Hote : n1 - noeud web
+Depuis : 2026.12.17 14:19:34 (duree : 0s)
+Valeur : FS [/]: Space: Used, in % = 29.09 %
+Fiche reflexe : ~/oreade-infra/rendu/projet-runbook.md
+---
+2026-12-17 14:19:34 UTC | oreade-astreinte@oreade.lab | [RESOLU] OreadeTrack - disque n1 plein (> 90 %)
+Alerte OreadeTrack resolue
+Declencheur : OreadeTrack - disque n1 plein (> 90 %)
+Hote : n1 - noeud web
+Debut : 2026.12.17 14:18:34
+Resolution : 2026.12.17 14:19:34
+Duree : 1m 0s
+---
+2026-12-17 14:20:34 UTC | oreade-astreinte@oreade.lab | [RESOLU] OreadeTrack - disque n1 presque plein (> 80 %)
+Alerte OreadeTrack resolue
+Declencheur : OreadeTrack - disque n1 presque plein (> 80 %)
+Hote : n1 - noeud web
+Debut : 2026.12.17 14:19:34
+Resolution : 2026.12.17 14:20:34
+Duree : 1m 0s
+---

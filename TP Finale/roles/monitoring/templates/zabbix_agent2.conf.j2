@@ -1,0 +1,12 @@
+# Fichier gere par Ansible (role monitoring) - toute modification locale sera ecrasee
+PidFile=/run/zabbix/zabbix_agent2.pid
+LogType=system
+Server={{ zabbix_agent_server }}
+ListenPort=10050
+ListenIP=0.0.0.0
+ServerActive={{ zabbix_agent_serveractive }}
+Hostname={{ zabbix_agent_hostname }}
+HostMetadata=oreade
+Timeout={{ zabbix_agent_timeout }}
+Include=/etc/zabbix/zabbix_agent2.d/*.conf
+ControlSocket=/run/zabbix/zabbix_agent2.sock

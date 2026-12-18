@@ -1,0 +1,5 @@
+---
+# Valeurs par defaut du role zabbix_config (bonus 3).
+zabbix_api_url: "http://10.0.10.61:8080/api_jsonrpc.php"
+zabbix_api_user: "Admin"
+# Le mot de passe Admin est dans le vault : group_vars/cluster_vault.yml (vault_zabbix_admin_password).

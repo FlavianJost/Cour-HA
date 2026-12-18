@@ -1,0 +1,35 @@
+---
+# Role zabbix_config (bonus 3) : configure Zabbix par son API, de facon idempotente.
+# S'execute sur le controleur (localhost), en oreade, sans become.
+- name: Verifier la presence de python3
+  ansible.builtin.command: python3 --version
+  register: zbx_python
+  changed_when: false
+  check_mode: false
+
+- name: Deployer le script de synchronisation Zabbix
+  ansible.builtin.copy:
+    src: zabbix_sync.py
+    dest: /tmp/oreade-zabbix-sync.py
+    mode: "0700"
+  changed_when: false
+  check_mode: false
+
+- name: Synchroniser la supervision OreadeTrack dans Zabbix (API)
+  ansible.builtin.command:
+    argv:
+      - python3
+      - /tmp/oreade-zabbix-sync.py
+      - "{{ '--check' if ansible_check_mode else '--apply' }}"
+  environment:
+    ZBX_API: "{{ zabbix_api_url }}"
+    ZBX_USER: "{{ zabbix_api_user }}"
+    ZBX_PASSWORD: "{{ vault_zabbix_admin_password }}"
+  register: zbx_sync
+  changed_when: "'RESULT changed=0' not in zbx_sync.stdout"
+  check_mode: false
+  no_log: true
+
+- name: Afficher le resultat de la synchronisation
+  ansible.builtin.debug:
+    msg: "{{ zbx_sync.stdout_lines | default(['(sortie masquee)']) }}"

@@ -1,0 +1,30 @@
+$ corosync-cfgtool -s ; corosync-quorumtool -s
+Local node ID 1, transport knet
+LINK ID 0 udp
+	addr	= 10.0.10.62
+	status:
+		nodeid:          1:	localhost
+		nodeid:          2:	connected
+Quorum information
+------------------
+Date:             Thu Dec 17 14:44:03 2026
+Quorum provider:  corosync_votequorum
+Nodes:            2
+Node ID:          1
+Ring ID:          1.3c
+Quorate:          Yes
+
+Votequorum information
+----------------------
+Expected votes:   3
+Highest expected: 3
+Total votes:      3
+Quorum:           2  
+Flags:            Quorate Qdevice 
+
+Membership information
+----------------------
+    Nodeid      Votes    Qdevice Name
+         1          1    A,V,NMW n1 (local)
+         2          1    A,V,NMW n2
+         0          1            Qdevice

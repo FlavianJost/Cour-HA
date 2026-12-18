@@ -1,0 +1,6 @@
+---
+# Valeurs par defaut du role web (les group_vars du projet restent prioritaires).
+oreade_app_version: "1.0"
+oreade_docroot: /var/www/oreade
+oreade_worker_connections: 768
+oreade_site_name: oreade

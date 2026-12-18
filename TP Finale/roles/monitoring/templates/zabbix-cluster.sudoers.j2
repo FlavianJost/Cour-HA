@@ -1,0 +1,4 @@
+# Fichier gere par Ansible (role monitoring)
+# L'agent Zabbix lit l'etat du cluster avec pcs status, sans mot de passe et sans autre droit.
+Defaults:zabbix !requiretty
+zabbix ALL=(root) NOPASSWD: /usr/sbin/pcs status

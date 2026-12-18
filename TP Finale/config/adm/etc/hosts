@@ -1,0 +1,9 @@
+127.0.0.1       localhost
+10.0.10.61      adm
+10.0.10.62      n1
+10.0.10.63      n2
+10.0.10.240     www.oreade.lab
+# --- BEGIN PVE ---
+::1 localhost.localnet localhost
+10.0.10.61 adm.home adm
+# --- END PVE ---
